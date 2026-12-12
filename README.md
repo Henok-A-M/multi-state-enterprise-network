@@ -2,7 +2,7 @@
 
 Design, implementation, and security of a multi-state Cisco enterprise network connecting three geographically distributed offices.
 
-**Status:** Phase 2 — Washington headquarters implementation in progress. All four core-to-distribution routed links and OSPF Area 0 configured and tested; controlled OSPF failover and preferred route recovery verified; final recovery ping verified 5/5. Routing configuration saves confirmed by user. Phase 2B: first access-switch dual trunks and VLAN 10 STP failover/recovery verified; nine VLANs created on WA-DSW-02. Step 48 completed on WA-ASW-01: VTP Transparent verified by user; distribution switches pending.
+**Status:** Washington headquarters build in progress. Verified all four routed links, OSPF failover and preferred route recovery, and VLAN 10 spanning tree failover and recovery. VTP Transparent mode was verified on the access switch and both distribution switches. The other sites and end to end validation are still ahead. [Portfolio project gallery](https://henokmolla.com/#projects)
 
 ## Overview
 
