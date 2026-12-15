@@ -2,7 +2,7 @@
 
 Design, implementation, and security of a multi-state Cisco enterprise network connecting three geographically distributed offices.
 
-**Status:** Washington headquarters build in progress. Verified all four routed links, OSPF failover and preferred route recovery, and VLAN 10 spanning tree failover and recovery. VTP Transparent mode was verified on the access switch and both distribution switches. The other sites and end to end validation are still ahead. [Portfolio project gallery](https://henokmolla.com/#projects)
+**Status:** Washington headquarters build in progress. Verified routed links and OSPF recovery, spanning tree paths for nine VLANs, and matching allowlists on all three pilot trunks. VLANs 10 and 20 underwent controlled STP uplink tests. VLAN gateways, endpoint traffic tests, and branch sites are still ahead. [Portfolio project gallery](https://henokmolla.com/#projects)
 
 ## Overview
 
@@ -44,9 +44,10 @@ The lab will use representative endpoints rather than 550 individual simulated d
 | Washington routed infrastructure (WA-01–04) | Four direct peer links tested; WA-02 recovery reported | [Port and IP map](documentation/WA-routed-link-map.md), [validation](testing/WA-core-distribution-validation.md), [CDP correction](troubleshooting/WA-03-cdp-port-mapping.md) |
 | WA OSPF Area 0 | Four FULL adjacencies observed; remote subnet ping improved from 0/5 to 5/5 | [Configuration](configurations/WA/03-ospf-area-zero.md), [validation](testing/WA-OSPF-validation.md) |
 | WA OSPF failover and recovery | Alternate and restored path pings 5/5; preferred route restored | [Failover test](testing/WA-OSPF-failover-recovery.md) |
-| WA access-layer pilot | Four trunk endpoints operational; nine VLANs active on DSW-02; VTP Transparent verified on ASW-01 and both distribution switches; nine VLANs verified on DSW-02 and ASW-01, with DSW-01 creation confirmed by user; trunk VLAN activation check pending | [Trunks](configurations/WA/04-first-access-switch-trunks.md), [VLAN design and resume checkpoint](documentation/WA-vlan-design-and-vtp-checkpoint.md) |
-
+| WA access-layer pilot | VTP Transparent on all three switches; all nine planned VLANs active on the checked trunks | [VLAN design](documentation/WA-vlan-design-and-vtp-checkpoint.md), [current checkpoint](testing/WA-STP-and-trunk-checkpoint.md) |
 | WA STP VLAN 10 failover/recovery | DSW-01 primary (4096), DSW-02 secondary (8192); ASW-01 backup uplink activated on failure and blocked again after recovery | [STP test record](testing/WA-STP-vlan10-baseline.md) |
+| WA VLAN 20 STP uplink test | Backup path forwarded at cost 38; original root unchanged; normal path restored | [Test record](testing/WA-STP-and-trunk-checkpoint.md#vlan-20-controlled-uplink-test) |
+| WA pilot trunk allowlists | Three trunks matched at both ends; all nine planned access paths verified; native VLAN remains 1 | [Trunk results](testing/WA-STP-and-trunk-checkpoint.md#trunk-allowlists) |
 
 ## Repository structure
 
@@ -86,6 +87,10 @@ Personal portfolio project by [Henok Molla](https://github.com/Henok-A-M).
 ### DSW 02 VLAN database
 
 ![20-WA-DSW-02-VLAN-database](screenshots/20-WA-DSW-02-VLAN-database.png)
+
+### Final Washington access trunks
+
+![Matching allowed VLANs and split forwarding paths](screenshots/27-WA-final-access-trunks.png)
 
 [Complete screenshot index](screenshots/README.md)
 

@@ -1,6 +1,6 @@
 # Implementation evidence — Washington
 
-21 relevant screenshots from the actual Packet Tracer session are uploaded to this directory. Full-window captures were cropped to remove the local Windows path from the title bar; CLI and topology evidence were preserved. All 21 PNG files were verified present in the repository. All screenshots are displayed inline in the gallery below. No VTP configuration has been performed.
+Selected Packet Tracer evidence from the Washington build. Local file paths were cropped where needed. The older screenshots show the state at the time of capture; consult the linked records for the current status.
 
 ## Screenshot gallery
 
@@ -130,4 +130,30 @@
 
 [Record](../documentation/WA-vlan-design-and-vtp-checkpoint.md) · `21-WA-ASW-01-VTP-baseline.png`
 
-The actual `.pkt` file is a separate pending artifact. Do not infer uninterrupted service or measured convergence duration from the recorded ping tests.
+## December 15 spanning tree and trunk checkpoint
+
+### VLAN 10 and VLAN 20 use different access uplinks
+
+![VLAN 10 and VLAN 20 use different access uplinks](22-WA-STP-vlan10-and-vlan20-paths.png)
+
+### VLAN 20 alternate uplink forwarding at path cost 38
+
+![VLAN 20 alternate uplink forwarding at path cost 38](23-WA-STP-vlan20-failover.png)
+
+### VLAN 999 backup priority 9191 on WA-DSW-02
+
+![VLAN 999 backup priority 9191 on WA-DSW-02](24-WA-STP-vlan999-backup.png)
+
+### Restricted distribution trunk forwarding on WA-DSW-01
+
+![Restricted distribution trunk forwarding on WA-DSW-01](25-WA-distribution-trunk-dsw01.png)
+
+### Restricted distribution trunk forwarding on WA-DSW-02
+
+![Restricted distribution trunk forwarding on WA-DSW-02](26-WA-distribution-trunk-dsw02.png)
+
+### Both restricted access trunks and final forwarding groups
+
+![Both restricted access trunks and final forwarding groups](27-WA-final-access-trunks.png)
+
+[Full checkpoint and test limits](../testing/WA-STP-and-trunk-checkpoint.md).

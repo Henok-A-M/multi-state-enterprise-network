@@ -15,10 +15,10 @@ Copper crossover; cabling confirmed by user.
 On each distribution Fa0/1: switchport trunk encapsulation dot1q, switchport mode trunk, no shutdown.
 On WA-ASW-01 Fa0/23 and Fa0/24: switchport mode trunk, no shutdown. IOS hostname WA-ASW-01 configured.
 
-## Observed validation
+## Initial validation (historical)
 CLI screenshots on all three switches show the four endpoints in mode on, encapsulation 802.1Q, status trunking. Native VLAN 1, allowed VLANs 1–1005; VLAN 1 is the only active and forwarding VLAN listed. Before explicit configuration, access Fa0/24 showed desirable mode and negotiated 802.1Q, demonstrating DTP behavior. Endpoint identity mapping not yet independently checked with CDP.
 
-## Next steps
+## Next steps recorded during the initial build
 The departmental VLAN design is approved and nine VLANs are created on WA-DSW-02. See [VLAN and VTP checkpoint](../../documentation/WA-vlan-design-and-vtp-checkpoint.md). VTP mode is unchanged; resume at Step 48. Validate tagged traffic, configure STP roots and redundant gateways, restrict allowed VLANs and harden DTP/native VLAN where supported. Only the first access switch is cabled and tested; no departmental VLAN traffic or access-layer failover tests yet. Selected screenshots are linked below.
 
 ## Visual evidence
@@ -40,3 +40,7 @@ The departmental VLAN design is approved and nine VLANs are created on WA-DSW-02
 ![19-WA-DSW-02-trunk](../../screenshots/19-WA-DSW-02-trunk.png)
 
 [Complete screenshot index](../../screenshots/README.md)
+
+## Current pilot state, December 15, 2026
+
+The direct distribution trunk uses Fa0/24 on each distribution switch. Both ends of all three pilot trunks now allow only VLANs 1, 10, 20, 30, 40, 50, 60, 70, 99, and 999. All were active in the verified output. The native VLAN remains 1. See the [current checkpoint](../../testing/WA-STP-and-trunk-checkpoint.md) for the final STP roles, failover evidence, and resume point.
